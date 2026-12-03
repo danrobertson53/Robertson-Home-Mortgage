@@ -345,6 +345,9 @@
             padding-top: 60px;
             padding-bottom: 60px;
         }
+        .about-layout { display: flex; gap: 48px; align-items: center; }
+        .about-copy { flex: 1 1 0; min-width: 0; }
+        .about-photo { flex: 0 0 42%; width: 42%; max-width: 460px; border-radius: 14px; box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15); display: block; }
 
         .accent-line {
             height: 4px; 
@@ -998,6 +1001,8 @@
             .footer-affiliated p { font-size: 0.82rem; }
 
             .footer-grid { grid-template-columns: 1fr; text-align: center; }
+            .about-layout { flex-direction: column; gap: 24px; align-items: stretch; }
+            .about-photo { order: -1; width: 100%; max-width: 100%; flex: none; }
             .footer-bottom { flex-direction: column; text-align: center; }
             .eho-wrap { justify-content: center; }
         }
@@ -1068,9 +1073,13 @@
         <div class="container fade-in-section">
             <div class="accent-line"></div>
             <h2 class="about-title section-title">About</h2>
-            
-            <p class="about-text">Purchasing a home is one of life's most significant milestones, and it deserves exceptional service tailored to your unique needs. Village Lending was established to provide our customers with transparent, face-to-face guidance and a steadfast commitment to their best interests.</p>
-            <p class="about-text">As an independent, locally focused resource, we partner with a wide network of wholesale lenders to do the shopping for you. Whether you are purchasing your first home or refinancing an existing property, we combine top-tier lending options with premium, personalized service to ensure you feel confident and informed every step of the way.</p>
+                    <div class="about-layout">
+                                    <div class="about-copy">
+                                                    <p class="about-text">Purchasing a home is one of life's most significant milestones, and it deserves exceptional service tailored to your unique needs. Village Lending was established to provide our customers with transparent, face-to-face guidance and a steadfast commitment to their best interests.</p>
+                        <p class="about-text">As an independent, locally focused resource, we partner with a wide network of wholesale lenders to do the shopping for you. Whether you are purchasing your first home or refinancing an existing property, we combine top-tier lending options with premium, personalized service to ensure you feel confident and informed every step of the way.</p>
+                                    </div>
+                                    <img src="127_3_hd8p.jpg" alt="Village Lending office sign at 7 Main St, Goffstown, NH" class="about-photo">
+                    </div>
 
             <!-- Interactive Bio Card -->
             <div class="team-card">
