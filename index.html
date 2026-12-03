@@ -813,7 +813,7 @@
             color: var(--gold);
         }
 
-        .programs-disclaimer {
+        /* Loan Programs accordion toggle: button-like heading; chevron shown on mobile only (see 768px media query) */ .program-toggle { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; padding: 0; margin: 0; border: 0; background: none; font: inherit; color: inherit; text-align: left; cursor: default; } .program-toggle .program-chevron { display: none; } .programs-disclaimer {
             max-width: 720px;
             margin: 36px auto 0 auto;
             font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -990,7 +990,7 @@
             .review-card { padding: 26px 22px; }
             .reviews-empty { padding: 32px 24px; }
             .reviews-intro { margin-bottom: 28px; }
-            .programs-grid { grid-template-columns: 1fr; }
+            .programs-grid { grid-template-columns: 1fr; } /* Loan Programs accordion on mobile: cards collapse to their heading until tapped */ .program-card { gap: 0; } .program-card .program-desc, .program-card .program-features, .program-card .program-link { display: none; } .program-card.program-open { gap: 14px; } .program-card.program-open .program-desc, .program-card.program-open .program-link { display: block; } .program-card.program-open .program-features { display: flex; } .program-toggle { cursor: pointer; } .program-toggle .program-chevron { display: inline-block; font-size: 1.4rem; line-height: 1; color: var(--gold); transition: transform 0.3s ease; } .program-card.program-open .program-toggle .program-chevron { transform: rotate(180deg); }
             .program-card { padding: 26px 22px; }
             .programs-intro { margin-bottom: 28px; }
             #about, #programs, #reviews { padding: 48px 0; }
@@ -1346,6 +1346,6 @@
                 form.reset();
             }).catch(() => alert("Submission failed. Please try again."));
         }
-    </script>
+    /* Loan Programs accordion (mobile only): wrap each program heading in a toggle button; tapping a heading expands that card and closes the others. All cards start collapsed on mobile; desktop is unchanged because the collapse styles live in the 768px media query. */ (function () { var cards = document.querySelectorAll('.program-card'); cards.forEach(function (card) { var title = card.querySelector('.program-title'); if (!title || title.querySelector('.program-toggle')) return; var button = document.createElement('button'); button.type = 'button'; button.className = 'program-toggle'; button.setAttribute('aria-expanded', 'false'); var label = document.createElement('span'); label.className = 'program-toggle-text'; label.textContent = title.textContent; var chevron = document.createElement('span'); chevron.className = 'program-chevron'; chevron.setAttribute('aria-hidden', 'true'); chevron.textContent = '\u25be'; button.appendChild(label); button.appendChild(chevron); title.textContent = ''; title.appendChild(button); button.addEventListener('click', function () { var isOpen = card.classList.contains('program-open'); cards.forEach(function (other) { other.classList.remove('program-open'); var otherButton = other.querySelector('.program-toggle'); if (otherButton) otherButton.setAttribute('aria-expanded', 'false'); }); if (!isOpen) { card.classList.add('program-open'); button.setAttribute('aria-expanded', 'true'); } }); }); })(); </script>
 </body>
 </html>
