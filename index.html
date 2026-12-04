@@ -349,7 +349,7 @@
         }
         .about-layout { display: flex; gap: 48px; align-items: center; }
         .about-copy { flex: 1 1 0; min-width: 0; }
-        .bio-block { margin-top: 40px; } .bio-bar { display: flex; align-items: center; gap: 18px; padding: 16px 18px; margin-bottom: 24px; background-color: var(--bg-light); border-top: 1px solid var(--border-light); border-bottom: 1px solid var(--border-light); } .bio-photo { width: 72px; height: 72px; flex: 0 0 auto; display: block; object-fit: cover; border-radius: 50%; box-shadow: none; } .bio-caption { min-width: 0; } .bio-name { display: block; font-family: 'Georgia', 'Times New Roman', serif; font-size: 1.35rem; font-weight: 700; color: var(--navy); line-height: 1.25; } .bio-title { display: block; font-size: 0.85rem; letter-spacing: 1px; text-transform: uppercase; color: var(--text-light); margin-top: 4px; } .bio-block .bio-text { margin: 0; }
+        .bio-block { margin-top: 40px; } .bio-bar { display: flex; align-items: center; gap: 18px; padding: 16px 18px; margin-bottom: 24px; background-color: var(--bg-light); border-top: 1px solid var(--border-light); border-bottom: 1px solid var(--border-light); } .bio-photo { width: 72px; height: 72px; flex: 0 0 auto; display: block; object-fit: cover; border-radius: 50%; box-shadow: none; } .bio-caption { min-width: 0; } .bio-name { display: block; font-family: 'Georgia', 'Times New Roman', serif; font-size: 1.35rem; font-weight: 700; color: var(--navy); line-height: 1.25; } .bio-title { display: block; font-size: 0.85rem; letter-spacing: 1px; text-transform: uppercase; color: var(--text-light); margin-top: 4px; } .bio-block .bio-text { margin: 0; } .bio-bar .bio-chevron { display: none; }
         /* Visit block at the bottom of the About section */
         .visit-block { display: flex; gap: 48px; align-items: center; margin-top: 48px; }
         .visit-photo { flex: 0 0 42%; width: 42%; max-width: 460px; border-radius: 14px; box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15); display: block; }
@@ -1034,7 +1034,7 @@
 
             .footer-grid { grid-template-columns: 1fr; text-align: center; }
             .about-layout { flex-direction: column; gap: 24px; align-items: stretch; }
-            .bio-bar { padding: 14px 16px; gap: 14px; } .bio-photo { width: 60px; height: 60px; }
+            .bio-bar { padding: 14px 16px; gap: 14px; } .bio-photo { width: 60px; height: 60px; } .bio-block .bio-copy { max-height: 0; opacity: 0; visibility: hidden; overflow: hidden; transition: max-height 0.7s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.7s cubic-bezier(0.4, 0, 0.2, 1), visibility 0.7s cubic-bezier(0.4, 0, 0.2, 1); } .bio-block.bio-open .bio-copy { max-height: 1200px; opacity: 1; visibility: visible; } .bio-bar { cursor: pointer; } .bio-bar .bio-chevron { display: inline-block; font-size: 1.4rem; line-height: 1; color: var(--gold); transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1); } .bio-block.bio-open .bio-bar .bio-chevron { transform: rotate(180deg); }
             .visit-block { flex-direction: column; gap: 24px; align-items: stretch; }
             .visit-photo { width: 100%; max-width: 100%; flex: none; }
             .footer-bottom { flex-direction: column; text-align: center; }
@@ -1117,7 +1117,7 @@
 
             <!-- Compact bio bar -->
             <div class="bio-block">
-                <div class="bio-bar">
+                <div class="bio-bar" role="button" tabindex="0" aria-expanded="false" aria-controls="bio-copy">
                     <img src="Headshot.png" alt="Dan Robertson, owner of Village Lending" class="bio-photo">
                     <div class="bio-caption">
                         <span class="bio-name">Dan Robertson</span>
@@ -1125,7 +1125,7 @@
                     </div>
                 </div>
                 <!-- Bio text -->
-                <div class="bio-copy">
+                <div class="bio-copy" id="bio-copy">
                     <div>
                         <p class="bio-text">Dan began his career in the mortgage industry in 2014. Over the years, his expertise has spanned multiple facets of the financial sector, including roles at local credit unions, correspondent lenders, and pioneering fintech startups where he developed comprehensive lending operations from the ground up.<br><br>Throughout this journey, Dan recognized a crucial component to achieving a great mortgage experience: genuine connection. He founded Village Lending to provide high-quality lending solutions paired with authentic, local service. Dan is dedicated to demystifying the mortgage process, translating complex financial terms into clear, actionable advice, and ensuring that every client receives the dedicated support they deserve.</p>
                     </div>
@@ -1366,7 +1366,7 @@
         }
 
         // Bio Dropdown Toggle
-        function toggleBio() {
+        (function () { var block = document.querySelector('.bio-block'); if (!block) return; var bar = block.querySelector('.bio-bar'); if (!bar) return; var chevron = document.createElement('span'); chevron.className = 'bio-chevron'; chevron.setAttribute('aria-hidden', 'true'); chevron.textContent = '▾'; bar.appendChild(chevron); var toggleBioFold = function () { if (!window.matchMedia('(max-width: 768px)').matches) return; var isOpen = block.classList.contains('bio-open'); block.classList.toggle('bio-open', !isOpen); bar.setAttribute('aria-expanded', String(!isOpen)); }; bar.addEventListener('click', toggleBioFold); bar.addEventListener('keydown', function (event) { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); toggleBioFold(); } }); })(); /* Owner bio fold-out (mobile only): the bio bar toggles the bio text, mirroring the Loan Programs fold-out */ function toggleBio() {
             var content = document.getElementById("bioContent");
             var text = document.getElementById("bioToggleText");
             
