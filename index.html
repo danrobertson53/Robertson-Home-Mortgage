@@ -279,7 +279,7 @@
             color: var(--navy);
         }
 
-        /* Hero Section */
+        /* Hero Section */  /* Header refresh (Dec 2026): nav links in the site heading font, gold underline on hover, gold APPLY NOW button, stronger header separation. */ .nav-links a { font-family: 'Georgia', 'Times New Roman', serif; font-weight: 700; font-size: 1rem; border-bottom: 2px solid transparent; padding-bottom: 4px; transition: color 0.2s ease, border-color 0.2s ease, transform 0.2s ease; } .nav-links a:hover { color: var(--gold); border-bottom-color: var(--gold); } .nav-links a.nav-btn { background-color: var(--gold); color: var(--navy); padding: 12px 24px; border-radius: 6px; border-bottom: none; box-shadow: 0 4px 15px rgba(10, 37, 64, 0.20); } .nav-links a.nav-btn:hover { background-color: var(--navy); color: var(--white); border-bottom-color: transparent; transform: translateY(-2px); } nav { padding: 14px 0; box-shadow: 0 2px 12px rgba(10, 37, 64, 0.08); }
         #hero {
             padding: 140px 0 60px;
             background: linear-gradient(rgba(255, 255, 255, 0.80), rgba(255, 255, 255, 0.80)), url('town-hero.png') no-repeat center center/cover;
@@ -949,7 +949,7 @@
                 font-size: 2.5rem;
             }
 
-            .nav-logo { display: none !important; } 
+            /* Header refresh: the wordmark stays visible on mobile (see the mobile header rules at the end of this stylesheet). */ 
             .nav-container { justify-content: flex-end; } 
             
             .hero-subtitle { 
@@ -1040,7 +1040,7 @@
             .footer-bottom { flex-direction: column; text-align: center; }
             .eho-wrap { justify-content: center; }
         }
-    </style>
+    @media (max-width: 768px) { /* Header refresh (Dec 2026), mobile: wordmark visible, clean dropdown panel with dividers and generous tap targets. */ .nav-logo { display: block !important; } .nav-container { justify-content: space-between; } .nav-links { top: calc(100% + 14px); right: 16px; width: 260px; max-width: calc(100vw - 32px); background-color: var(--white); padding: 8px 18px 12px; gap: 0; } .nav-links a { padding: 14px 4px; text-align: left; border-bottom: 1px solid var(--border-light); } .nav-links a:hover { border-bottom-color: var(--border-light); } .nav-links a:last-child { border-bottom: none; } .nav-links a.nav-btn { margin: 12px 0 4px 0; padding: 14px 0; border-bottom: none; } } </style>
 </head>
 <body>
 
