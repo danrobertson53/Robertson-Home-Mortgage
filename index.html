@@ -349,7 +349,7 @@
         }
         .about-layout { display: flex; gap: 48px; align-items: center; }
         .about-copy { flex: 1 1 0; min-width: 0; }
-        .bio-block { display: flex; gap: 28px; align-items: flex-start; margin-top: 40px; } .bio-photo-wrap { flex: 0 0 28%; width: 28%; max-width: 260px; } .bio-photo { width: 100%; display: block; border-radius: 14px; box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15); } .bio-name { display: block; font-family: 'Georgia', 'Times New Roman', serif; font-size: 1.35rem; font-weight: 700; color: var(--navy); margin-top: 12px; line-height: 1.25; } .bio-title { display: block; font-size: 0.85rem; letter-spacing: 1px; text-transform: uppercase; color: var(--text-light); margin-top: 4px; } .bio-copy { flex: 1 1 0; min-width: 0; } .bio-block .bio-text { margin: 0; }
+        .bio-block { margin-top: 40px; } .bio-bar { display: flex; align-items: center; gap: 18px; padding: 16px 18px; margin-bottom: 24px; background-color: var(--bg-light); border-top: 1px solid var(--border-light); border-bottom: 1px solid var(--border-light); } .bio-photo { width: 72px; height: 72px; flex: 0 0 auto; display: block; object-fit: cover; border-radius: 50%; box-shadow: none; } .bio-caption { min-width: 0; } .bio-name { display: block; font-family: 'Georgia', 'Times New Roman', serif; font-size: 1.35rem; font-weight: 700; color: var(--navy); line-height: 1.25; } .bio-title { display: block; font-size: 0.85rem; letter-spacing: 1px; text-transform: uppercase; color: var(--text-light); margin-top: 4px; } .bio-block .bio-text { margin: 0; }
         /* Visit block at the bottom of the About section */
         .visit-block { display: flex; gap: 48px; align-items: center; margin-top: 48px; }
         .visit-photo { flex: 0 0 42%; width: 42%; max-width: 460px; border-radius: 14px; box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15); display: block; }
@@ -1034,7 +1034,7 @@
 
             .footer-grid { grid-template-columns: 1fr; text-align: center; }
             .about-layout { flex-direction: column; gap: 24px; align-items: stretch; }
-            .bio-block { flex-direction: column; gap: 16px; } .bio-photo-wrap { width: 50%; max-width: 220px; flex: none; align-self: center; text-align: center; }
+            .bio-bar { padding: 14px 16px; gap: 14px; } .bio-photo { width: 60px; height: 60px; }
             .visit-block { flex-direction: column; gap: 24px; align-items: stretch; }
             .visit-photo { width: 100%; max-width: 100%; flex: none; }
             .footer-bottom { flex-direction: column; text-align: center; }
@@ -1115,9 +1115,9 @@
                                     <!-- Headshot moved into the compact bio block below -->
                     </div>
 
-            <!-- Compact bio block -->
+            <!-- Compact bio bar -->
             <div class="bio-block">
-                <div class="bio-photo-wrap">
+                <div class="bio-bar">
                     <img src="Headshot.png" alt="Dan Robertson, owner of Village Lending" class="bio-photo">
                     <div class="bio-caption">
                         <span class="bio-name">Dan Robertson</span>
