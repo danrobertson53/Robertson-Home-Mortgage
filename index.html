@@ -949,7 +949,7 @@
                 font-size: 2.5rem;
             }
 
-            /* Header refresh: the wordmark stays visible on mobile (see the mobile header rules at the end of this stylesheet). */ 
+            .nav-logo { display: none!important; } 
             .nav-container { justify-content: flex-end; } 
             
             .hero-subtitle { 
@@ -1001,32 +1001,32 @@
             .review-card { padding: 26px 22px; }
             .reviews-empty { padding: 32px 24px; }
             .reviews-intro { margin-bottom: 28px; }
-            .programs-grid { grid-template-columns: 1fr; } /* Loan Programs section folds out on mobile: content hidden until the heading is tapped */ #programs .accent-line, #programs .programs-intro, #programs .programs-grid, #programs .programs-disclaimer { display: none; } #programs.programs-open .accent-line, #programs.programs-open .programs-intro, #programs.programs-open .programs-disclaimer { display: block; } #programs.programs-open .programs-grid { display: grid; } .programs-toggle { cursor: pointer; } .programs-toggle .programs-chevron { display: inline-block; font-size: 1.4rem; line-height: 1; color: var(--gold); transition: transform 0.3s ease; } #programs.programs-open .programs-toggle .programs-chevron { transform: rotate(180deg); }
+            .programs-grid { grid-template-columns: 1fr; } /* Loan Programs section folds out on mobile: content hidden until the heading is tapped */ #programs .accent-line, #programs .programs-intro, #programs .programs-grid, #programs .programs-disclaimer { display: none; } #programs.programs-open .accent-line, #programs.programs-open .programs-intro, #programs.programs-open .programs-disclaimer { display: block; } #programs.programs-open .programs-grid { display: grid; } .programs-toggle { cursor: pointer; } .programs-toggle .programs-chevron { display: inline-block; font-size: 1.4rem; line-height: 1; color: var(--gold); transition: transform 0.5s ease; } #programs.programs-open .programs-toggle .programs-chevron { transform: rotate(180deg); }
             .program-card { padding: 26px 22px; }
             /* Mobile Loan Programs: clean two-level fold-out */
             #programs.programs-open .programs-grid { display: block; }
             #programs .program-card { border: 0; border-radius: 0; box-shadow: none; background: transparent; padding: 0; }
             #programs .program-card + .program-card { border-top: 1px solid var(--border-light); }
             #programs .program-card .program-title { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 4px; margin: 0; font-size: 1.15rem; cursor: pointer; }
-            #programs .program-card .program-title::after { content: ''; flex: 0 0 auto; width: 9px; height: 9px; border-right: 2px solid var(--gold); border-bottom: 2px solid var(--gold); transform: rotate(-45deg); transition: transform 0.25s ease; }
+            #programs .program-card .program-title::after { content: ''; flex: 0 0 auto; width: 9px; height: 9px; border-right: 2px solid var(--gold); border-bottom: 2px solid var(--gold); transform: rotate(-45deg); transition: transform 0.5s ease; }
             #programs .program-card.program-open .program-title::after { transform: rotate(45deg); }
             #programs .program-card .program-desc, #programs .program-card .program-features, #programs .program-card .program-link { display: none; }
             #programs .program-card.program-open .program-desc { display: block; } #programs .program-card.program-open .program-features { display: flex; } #programs .program-card.program-open .program-link { display: block; padding-bottom: 22px; }
             /* Mobile Loan Programs: polish - smooth fold-out, refined rows */
-            #programs .programs-intro, #programs .programs-grid, #programs .programs-disclaimer, #programs .accent-line { display: block; max-height: 0; opacity: 0; overflow: hidden; visibility: hidden; margin-top: 0; margin-bottom: 0; transition: max-height 0.45s ease, opacity 0.35s ease, margin 0.45s ease, visibility 0s linear 0.45s; }
-            #programs.programs-open .programs-intro { max-height: 200px; opacity: 1; visibility: visible; margin-bottom: 28px; transition: max-height 0.45s ease, opacity 0.35s ease 0.05s, margin 0.45s ease, visibility 0s; }
-            #programs.programs-open .programs-grid { max-height: 1200px; opacity: 1; visibility: visible; transition: max-height 0.45s ease, opacity 0.35s ease 0.05s, margin 0.45s ease, visibility 0s; }
-            #programs.programs-open .programs-disclaimer { max-height: 200px; opacity: 1; visibility: visible; margin-top: 24px; transition: max-height 0.45s ease, opacity 0.35s ease 0.05s, margin 0.45s ease, visibility 0s; }
-            #programs.programs-open .accent-line { max-height: 10px; opacity: 1; visibility: visible; margin-bottom: 20px; transition: max-height 0.45s ease, opacity 0.35s ease 0.05s, margin 0.45s ease, visibility 0s; }
+            #programs .programs-intro, #programs .programs-grid, #programs .programs-disclaimer, #programs .accent-line { display: block; max-height: 0; opacity: 0; overflow: hidden; visibility: hidden; margin-top: 0; margin-bottom: 0; transition: max-height 0.5s ease, opacity 0.5s ease, margin 0.5s ease, visibility 0s linear 0.5s; }
+            #programs.programs-open .programs-intro { max-height: 200px; opacity: 1; visibility: visible; margin-bottom: 28px; transition: max-height 0.5s ease, opacity 0.5s ease 0.05s, margin 0.5s ease, visibility 0s; }
+            #programs.programs-open .programs-grid { max-height: 1200px; opacity: 1; visibility: visible; transition: max-height 0.5s ease, opacity 0.5s ease 0.05s, margin 0.5s ease, visibility 0s; }
+            #programs.programs-open .programs-disclaimer { max-height: 200px; opacity: 1; visibility: visible; margin-top: 24px; transition: max-height 0.5s ease, opacity 0.5s ease 0.05s, margin 0.5s ease, visibility 0s; }
+            #programs.programs-open .accent-line { max-height: 10px; opacity: 1; visibility: visible; margin-bottom: 20px; transition: max-height 0.5s ease, opacity 0.5s ease 0.05s, margin 0.5s ease, visibility 0s; }
             #programs .program-card { transition: background-color 0.3s ease, border-radius 0.3s ease; }
             #programs .program-card .program-title { padding: 20px 16px; font-size: 1.35rem; }
-            #programs .program-card .program-title::after { transition: transform 0.3s ease; }
+            #programs .program-card .program-title::after { transition: transform 0.5s ease; }
             #programs .program-card.program-open { background: var(--bg-light); border-radius: 12px; }
             #programs .program-card:last-child { border-bottom: 1px solid var(--border-light); }
             #programs .program-card .program-desc, #programs .program-card .program-features, #programs .program-card .program-link { display: block; max-height: 0; opacity: 0; overflow: hidden; visibility: hidden; margin: 0; padding-top: 0; padding-bottom: 0; padding-left: 16px; padding-right: 16px; transition: max-height 0.4s ease, opacity 0.3s ease, margin 0.4s ease, padding 0.4s ease, visibility 0s linear 0.4s; }
-            #programs .program-card.program-open .program-desc { max-height: 300px; opacity: 1; visibility: visible; margin-bottom: 16px; transition: max-height 0.4s ease, opacity 0.3s ease 0.05s, margin 0.4s ease, padding 0.4s ease, visibility 0s; }
-            #programs .program-card.program-open .program-features { max-height: 400px; opacity: 1; visibility: visible; margin-bottom: 20px; transition: max-height 0.4s ease, opacity 0.3s ease 0.05s, margin 0.4s ease, padding 0.4s ease, visibility 0s; }
-            #programs .program-card.program-open .program-link { max-height: 120px; opacity: 1; visibility: visible; padding-top: 14px; padding-bottom: 22px; transition: max-height 0.4s ease, opacity 0.3s ease 0.05s, margin 0.4s ease, padding 0.4s ease, visibility 0s; }
+            #programs .program-card.program-open .program-desc { max-height: 300px; opacity: 1; visibility: visible; margin-bottom: 16px; transition: max-height 0.5s ease, opacity 0.5s ease 0.05s, margin 0.5s ease, padding 0.5s ease, visibility 0s; }
+            #programs .program-card.program-open .program-features { max-height: 400px; opacity: 1; visibility: visible; margin-bottom: 20px; transition: max-height 0.5s ease, opacity 0.5s ease 0.05s, margin 0.5s ease, padding 0.5s ease, visibility 0s; }
+            #programs .program-card.program-open .program-link { max-height: 120px; opacity: 1; visibility: visible; padding-top: 14px; padding-bottom: 22px; transition: max-height 0.5s ease, opacity 0.5s ease 0.05s, margin 0.5s ease, padding 0.5s ease, visibility 0s; }
             .programs-intro { margin-bottom: 28px; }
             #about, #programs, #reviews { padding: 48px 0; }
             #contact { padding: 48px 0 64px; }
@@ -1040,7 +1040,7 @@
             .footer-bottom { flex-direction: column; text-align: center; }
             .eho-wrap { justify-content: center; }
         }
-    @media (max-width: 768px) { /* Header refresh (Dec 2026), mobile: wordmark visible, clean dropdown panel with dividers and generous tap targets. */ .nav-logo { display: block !important; } .nav-container { justify-content: space-between; } .nav-links { top: calc(100% + 14px); right: 16px; width: 260px; max-width: calc(100vw - 32px); background-color: var(--white); padding: 8px 18px 12px; gap: 0; } .nav-links a { padding: 14px 4px; text-align: left; border-bottom: 1px solid var(--border-light); } .nav-links a:hover { border-bottom-color: var(--border-light); } .nav-links a:last-child { border-bottom: none; } .nav-links a.nav-btn { margin: 12px 0 4px 0; padding: 14px 0; border-bottom: none; } } </style>
+    @media (max-width: 768px) { /* Header refresh (Dec 2026), mobile: wordmark hidden (hamburger only), clean dropdown panel with dividers and generous tap targets. */ .nav-logo { display: none !important; } .nav-container { justify-content: space-between; } .nav-links { top: calc(100% + 14px); right: 16px; width: 260px; max-width: calc(100vw - 32px); background-color: var(--white); padding: 8px 18px 12px; gap: 0; } .nav-links a { padding: 14px 4px; text-align: left; border-bottom: 1px solid var(--border-light); } .nav-links a:hover { border-bottom-color: var(--border-light); } .nav-links a:nth-last-child(2) { border-bottom: none; } .nav-links a.nav-btn { display: none; } } </style>
 </head>
 <body>
 
